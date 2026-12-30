@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f6f4ef">
+    <meta name="description" content="A small private AI assistant that runs on your phone or PC.">
+    <meta property="og:title" content="Pocket AI — Your private assistant, right on your device">
+    <meta property="og:description" content="Try a small open AI model on your phone or PC. Your chats stay on your device.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./style.css">
+    <title>Pocket AI — Your private assistant, right on your device</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <div>
+            <h1>Pocket AI</h1>
+            <p>Private chat · runs on your device</p>
+          </div>
+        </div>
+        <button id="clear-button" class="text-button" type="button">New chat</button>
+      </header>
+
+      <section class="model-card" aria-label="Model status">
+        <div class="model-info">
+          <span id="status-dot" class="status-dot"></span>
+          <div>
+            <strong id="status-title">Checking device…</strong>
+            <p id="status-detail">Checking whether this browser can run the model.</p>
+          </div>
+        </div>
+        <button id="load-button" class="load-button" type="button" disabled>Download model</button>
+        <progress id="load-progress" max="1" value="0" hidden></progress>
+      </section>
+
+      <section id="conversation" class="conversation" aria-live="polite" aria-label="Conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon" aria-hidden="true">✳</div>
+          <h2>Your pocket-sized assistant.</h2>
+          <p>Download the small model once to get started. It runs on this device; your chats aren’t sent to a server.</p>
+          <div class="suggestions" aria-label="Try asking">
+            <button class="suggestion" type="button" data-prompt="Help me plan a relaxing day.">Plan a relaxing day</button>
+            <button class="suggestion" type="button" data-prompt="Explain photosynthesis in simple terms.">Explain something simply</button>
+            <button class="suggestion" type="button" data-prompt="Give me three creative ideas for a rainy afternoon.">Brainstorm an idea</button>
+          </div>
+        </div>
+      </section>
+
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="message-input">Message Pocket AI</label>
+        <textarea id="message-input" rows="1" maxlength="2000" placeholder="Download the model to start chatting" autocomplete="off" disabled></textarea>
+        <button id="send-button" type="submit" aria-label="Send message" disabled>↑</button>
+      </form>
+      <p class="footnote">Small open model, not Claude · first download needs internet and a few hundred MB of storage</p>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
